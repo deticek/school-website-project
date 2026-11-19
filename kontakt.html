@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kontakt Moped kluba Čmrlji v Laporju. Predsednik kluba je Janko Šega; klub lahko dosežeš prek javnega Facebook profila.">
+  <title>Moped klub Čmrlji | Kontakt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kontakt.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skoči na vsebino</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Moped klub <strong>Čmrlji</strong></a>
+    <nav class="site-nav" aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="index.html">Predstavitev</a></li>
+        <li><a href="dejavnost.html">Dejavnost</a></li>
+        <li><a href="informacije.html">Informacije</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main contact-page" id="main">
+    <header class="page-heading">
+      <p class="eyebrow">Oglasi se nam</p>
+      <h1>Kontakt</h1>
+      <p>Želiš se pridružiti ali izvedeti več o naših vožnjah? Veseli bomo tvojega sporočila.</p>
+    </header>
+
+    <div class="contact-layout">
+     <section class="contact-card" aria-labelledby="podatki">
+      <p class="card-number">NAJDEŠ NAS</p>
+      <h2 id="podatki">Kontaktni podatki</h2>
+      <p>Javni profil kot predsednika kluba navaja Janka Šego. Klub lahko kontaktiraš prek njegovega <a href="https://www.facebook.com/profile.php?id=100057147652435">javnega Facebook profila</a>. Telefonska številka in e-poštni naslov na profilu nista navedena.</p>
+      <address>Moped klub Čmrlji<br>Laporje, 2318<br>Sekcija Etnološkega društva Ložnica</address>
+      <a class="button-link" href="https://www.facebook.com/profile.php?id=100057147652435">Piši nam na Facebooku</a>
+     </section>
+
+     <section class="form-panel" aria-labelledby="obrazec">
+      <h2 id="obrazec">Pošlji sporočilo</h2>
+      <p>Obrazec je pripravljen za povezavo s strežnikom. Trenutno se podatki nikamor ne pošiljajo.</p>
+      <form action="" method="post">
+        <fieldset>
+          <legend>Podatki in sporočilo</legend>
+
+          <p>
+            <label for="ime">Ime in priimek</label><br>
+            <input type="text" id="ime" name="ime" autocomplete="name" placeholder="Npr. Ana Novak" required minlength="2" maxlength="100">
+          </p>
+
+          <p>
+            <label for="eposta">E-poštni naslov</label><br>
+            <input type="email" id="eposta" name="eposta" autocomplete="email" placeholder="ana@example.com" required maxlength="254">
+          </p>
+
+          <p>
+            <label for="razlog">Razlog za stik</label><br>
+            <select id="razlog" name="razlog" required>
+              <option value="" selected disabled>Izberi razlog</option>
+              <option value="vclanitev">Zanima me vključitev</option>
+              <option value="dogodek">Vprašanje o dogodku ali srečanju</option>
+              <option value="tomos">Vprašanje o mopedu Tomos</option>
+              <option value="drugo">Drugo</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="sporocilo">Sporočilo</label><br>
+            <textarea id="sporocilo" name="sporocilo" rows="6" placeholder="Napiši nam nekaj besed ..." required minlength="10" maxlength="3000"></textarea>
+          </p>
+
+          <button type="submit">Pošlji sporočilo</button>
+        </fieldset>
+      </form>
+     </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Moped klub Čmrlji <span aria-hidden="true">·</span> Laporje, Slovenija</p>
+    <p>Kontakt in aktualne informacije: <a href="https://www.facebook.com/profile.php?id=100057147652435">Facebook profil</a>.</p>
+  </footer>
+</body>
+</html>

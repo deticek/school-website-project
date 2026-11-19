@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Praktične informacije o Moped klubu Čmrlji v Laporju, možnostih pridružitve in kontaktu prek javnega Facebook profila.">
+  <title>Moped klub Čmrlji | Informacije</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/informacije.css">
+  <script src="js/informacije.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skoči na vsebino</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Moped klub <strong>Čmrlji</strong></a>
+    <nav class="site-nav" aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="index.html">Predstavitev</a></li>
+        <li><a href="dejavnost.html">Dejavnost</a></li>
+        <li><a href="informacije.html" aria-current="page">Informacije</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main info-page" id="main">
+    <header class="page-heading">
+      <p class="eyebrow">Načrtuj svoj obisk</p>
+      <h1>Praktične informacije</h1>
+      <p>Spodnji podatki so povzeti z javnega Facebook profila kluba. Profil ne navaja stalnega urnika, točnega naslova srečanj ali članarine.</p>
+    </header>
+
+    <section class="info-panel" aria-labelledby="pregled">
+      <h2 id="pregled">Pregled za obiskovalce</h2>
+      <div class="table-scroll" role="region" aria-label="Pregled podatkov za obiskovalce" tabindex="0">
+       <table>
+        <caption>Podatki za obisk ali vključitev v Moped klub Čmrlji</caption>
+        <thead>
+          <tr>
+            <th scope="col">Podatek</th>
+            <th scope="col">Informacija</th>
+            <th scope="col">Opomba</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Kraj delovanja</th>
+            <td><span class="data-highlight">Laporje, 2318</span></td>
+            <td>Javno naveden kraj; točen naslov srečanja ni objavljen</td>
+          </tr>
+          <tr>
+            <th scope="row">Termini</th>
+            <td>Stalni termini niso objavljeni</td>
+            <td>Za aktualne vožnje preveri Facebook profil kluba</td>
+          </tr>
+          <tr>
+            <th scope="row">Vključitev</th>
+            <td><span class="data-highlight">Ljubitelji Tomosovih mopedov so dobrodošli</span></td>
+            <td>Za dogovor o pridružitvi piši klubu prek Facebooka</td>
+          </tr>
+          <tr>
+            <th scope="row">Cena</th>
+            <td>Na profilu ni objavljena</td>
+            <td>Preveri pri klubu</td>
+          </tr>
+          <tr>
+            <th scope="row">Organizacijska povezava</th>
+            <td>Sekcija Etnološkega društva Ložnica</td>
+            <td>Podatek iz javnega opisa kluba</td>
+          </tr>
+        </tbody>
+       </table>
+      </div>
+    </section>
+
+    <section class="visit-callout" aria-labelledby="pred-obiskom">
+      <div>
+        <p class="card-number">DOBRODOŠEL / DOBRODOŠLA</p>
+        <h2 id="pred-obiskom">Preden se odpraviš</h2>
+        <p>Preveri aktualni termin in točno lokacijo srečanja na Facebook profilu kluba. Za vprašanja nam lahko pišeš prek kontaktne strani.</p>
+      </div>
+      <div class="callout-actions">
+        <a class="button-link" href="https://www.facebook.com/profile.php?id=100057147652435">Facebook profil</a>
+        <a class="text-link" href="kontakt.html">Kontaktna stran <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="ride-calculator" aria-labelledby="izracun-voznje">
+      <p class="card-number">NAČRTUJ POT</p>
+      <h2 id="izracun-voznje">Koliko časa bo trajala vožnja?</h2>
+      <p>Vnesi razdaljo in povprečno hitrost. Izračun je okviren in ne vključuje postankov, prometa ali razmer na cesti.</p>
+      <form id="ride-calculator" class="calculator-fields">
+        <div>
+          <label for="distance">Razdalja vožnje (km)</label>
+          <input type="number" id="distance" name="distance" min="0.1" max="2000" step="0.1" required inputmode="decimal" placeholder="Na primer 35">
+        </div>
+        <div>
+          <label for="speed">Povprečna hitrost (km/h)</label>
+          <input type="number" id="speed" name="speed" min="1" max="150" step="0.1" required inputmode="decimal" placeholder="Na primer 35">
+        </div>
+        <div>
+          <button class="button-link" type="submit">Izračunaj čas</button>
+        </div>
+      </form>
+      <p class="calculator-result" id="ride-result" role="status" aria-live="polite">Vnesi razdaljo in hitrost za oceno časa vožnje.</p>
+      <noscript><p>Za izračun je treba omogočiti JavaScript.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Moped klub Čmrlji <span aria-hidden="true">·</span> Laporje, Slovenija</p>
+    <p>Lokacija, termini in drugi aktualni podatki: <a href="https://www.facebook.com/profile.php?id=100057147652435">Facebook profil</a>.</p>
+  </footer>
+</body>
+</html>

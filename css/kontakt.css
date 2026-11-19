@@ -1,0 +1,118 @@
+.contact-layout {
+  display: grid;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.contact-card,
+.form-panel {
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.contact-card {
+  background: #e3f6fb;
+}
+
+.contact-card address {
+  margin-block: var(--space-3);
+  color: var(--color-muted);
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.contact-card .button-link {
+  width: 100%;
+}
+
+.form-panel > p {
+  color: var(--color-muted);
+}
+
+.form-panel fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-panel legend {
+  margin-bottom: var(--space-2);
+  color: var(--color-primary-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.form-panel label {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: var(--color-ink);
+  font-size: 0.94rem;
+  font-weight: 750;
+}
+
+.form-panel input,
+.form-panel select,
+.form-panel textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #aeb8af;
+  border-radius: var(--radius-small);
+  background: white;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.form-panel textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.form-panel input::placeholder,
+.form-panel textarea::placeholder {
+  color: #718078;
+  opacity: 1;
+}
+
+.form-panel input:focus,
+.form-panel select:focus,
+.form-panel textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.form-panel button {
+  min-height: 3rem;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--color-primary-dark);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.form-panel button:hover {
+  background: #e5b72f;
+}
+
+@media (min-width: 48rem) {
+  .contact-layout {
+    grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
+    gap: var(--space-3);
+  }
+
+  .contact-card,
+  .form-panel {
+    padding: var(--space-4);
+  }
+
+  .contact-card .button-link {
+    width: auto;
+  }
+}
