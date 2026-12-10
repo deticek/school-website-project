@@ -1,0 +1,92 @@
+<main class="page-main info-page" id="main">
+  <header class="page-heading">
+    <p class="eyebrow">Načrtuj svoj obisk</p>
+    <h1>Praktične informacije</h1>
+    <p>Spodnji podatki so povzeti z javnega Facebook profila kluba. Profil ne navaja stalnega urnika, točnega naslova srečanj ali članarine.</p>
+  </header>
+
+  <section class="info-panel" aria-labelledby="pregled">
+    <h2 id="pregled">Pregled za obiskovalce</h2>
+    <div class="table-scroll" role="region" aria-label="Pregled podatkov za obiskovalce" tabindex="0">
+      <table>
+        <caption>Podatki za obisk ali vključitev v Moped klub Čmrlji</caption>
+        <thead>
+          <tr>
+            <th scope="col">Podatek</th>
+            <th scope="col">Informacija</th>
+            <th scope="col">Opomba</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Kraj delovanja</th>
+            <td><span class="data-highlight">Laporje, 2318</span></td>
+            <td>Javno naveden kraj; točen naslov srečanja ni objavljen</td>
+          </tr>
+          <tr>
+            <th scope="row">Termini</th>
+            <td>Stalni termini niso objavljeni</td>
+            <td>Za aktualne vožnje preveri Facebook profil kluba</td>
+          </tr>
+          <tr>
+            <th scope="row">Vključitev</th>
+            <td><span class="data-highlight">Ljubitelji Tomosovih mopedov so dobrodošli</span></td>
+            <td>Za dogovor o pridružitvi piši klubu prek Facebooka</td>
+          </tr>
+          <tr>
+            <th scope="row">Cena</th>
+            <td>Na profilu ni objavljena</td>
+            <td>Preveri pri klubu</td>
+          </tr>
+          <tr>
+            <th scope="row">Organizacijska povezava</th>
+            <td>Sekcija Etnološkega društva Ložnica</td>
+            <td>Podatek iz javnega opisa kluba</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="visit-callout" aria-labelledby="pred-obiskom">
+    <div>
+      <p class="card-number">DOBRODOŠEL / DOBRODOŠLA</p>
+      <h2 id="pred-obiskom">Preden se odpraviš</h2>
+      <p>Preveri aktualni termin in točno lokacijo srečanja na Facebook profilu kluba. Za vprašanja nam lahko pišeš prek kontaktne strani.</p>
+    </div>
+    <div class="callout-actions">
+      <a class="button-link" href="https://www.facebook.com/profile.php?id=100057147652435">Facebook profil</a>
+      <a class="text-link" routerLink="/kontakt">Kontaktna stran <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="ride-calculator" aria-labelledby="izracun-voznje">
+    <p class="card-number">NAČRTUJ POT</p>
+    <h2 id="izracun-voznje">Koliko časa bo trajala vožnja?</h2>
+    <p>Vnesi razdaljo in povprečno hitrost. Izračun je okviren in ne vključuje postankov, prometa ali razmer na cesti.</p>
+
+    <form id="ride-calculator" class="calculator-fields" (ngSubmit)="calculate()">
+      <div>
+        <label for="distance">Razdalja vožnje (km)</label>
+        <input
+          type="number" id="distance" name="distance"
+          min="0.1" max="2000" step="0.1" required
+          inputmode="decimal" placeholder="Na primer 35"
+          [ngModel]="distance()" (ngModelChange)="distance.set($event)">
+      </div>
+      <div>
+        <label for="speed">Povprečna hitrost (km/h)</label>
+        <input
+          type="number" id="speed" name="speed"
+          min="1" max="150" step="0.1" required
+          inputmode="decimal" placeholder="Na primer 35"
+          [ngModel]="speed()" (ngModelChange)="speed.set($event)">
+      </div>
+      <div>
+        <button class="button-link" type="submit">Izračunaj čas</button>
+      </div>
+    </form>
+
+    <p class="calculator-result" id="ride-result" role="status" aria-live="polite">{{ result() }}</p>
+  </section>
+</main>
