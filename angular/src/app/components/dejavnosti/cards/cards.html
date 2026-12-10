@@ -1,0 +1,15 @@
+<div class="activity-cards" aria-live="polite">
+  @for (activity of activities; track activity.title) {
+    <article class="activity-card">
+      <h3>{{ activity.title }}</h3>
+      <p>{{ activity.description }}</p>
+      <p class="activity-availability" [class.is-full]="activity.freeSpots === 0">
+        @if (activity.freeSpots === 0) {
+          Zasedeno
+        } @else {
+          Prosta mesta: {{ activity.freeSpots }}
+        }
+      </p>
+    </article>
+  }
+</div>
