@@ -6,6 +6,9 @@
 
 # Node
 /node_modules
+/angular-app/node_modules
+/angular-app/dist
+/angular-app/.angular
 npm-debug.log
 yarn-error.log
 

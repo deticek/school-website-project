@@ -1,0 +1,132 @@
+.activity-cards {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.activity-card {
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-top: 0.3rem solid var(--color-primary);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.activity-card h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.4rem;
+}
+
+.activity-card p {
+  color: var(--color-muted);
+}
+
+.activity-availability {
+  display: inline-block;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-primary-dark) !important;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.activity-availability.is-full {
+  background: #f3e7e4;
+  color: #713e30 !important;
+}
+
+@media (min-width: 48rem) {
+  .activity-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .activity-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.activity-filters {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.activity-filters label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 750;
+}
+
+.activity-filters input,
+.activity-filters select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #aebfc6;
+  border-radius: var(--radius-small);
+  background: white;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.activity-filters button {
+  min-height: 3rem;
+  border: 2px solid var(--color-primary-dark);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.result-count {
+  color: var(--color-muted);
+}
+
+.status-message {
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.status-message.is-error {
+  border-color: #a84a42;
+  color: #713e30;
+}
+
+.activity-card img {
+  width: 100%;
+  height: 13rem;
+  margin-bottom: var(--space-2);
+  border-radius: calc(var(--radius-large) - 0.35rem);
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .activity-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .activity-filters {
+    grid-template-columns: 1.5fr 1fr 1.2fr 1fr 1fr auto;
+    align-items: end;
+  }
+
+  .result-count {
+    grid-column: 1 / -1;
+  }
+}
