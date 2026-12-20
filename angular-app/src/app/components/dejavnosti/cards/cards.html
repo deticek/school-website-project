@@ -1,0 +1,59 @@
+<section class="activity-listing" aria-labelledby="predlogi">
+  <p class="card-number">04 / PONUDBA DEJAVNOSTI</p>
+  <h2 id="predlogi">Naše dejavnosti</h2>
+
+  <div class="activity-filters">
+    <label>Iskanje
+      <input type="search" [(ngModel)]="search" placeholder="Išči po nazivu..." />
+    </label>
+    <label>Kategorija
+      <select [(ngModel)]="category">
+        <option value="">Vse kategorije</option>
+        <option value="Vožnje">Vožnje</option>
+        <option value="Servis">Servis</option>
+        <option value="Druženja">Druženja</option>
+      </select>
+    </label>
+    <label>Največja cena: {{ maxPrice }} €
+      <input type="range" min="0" max="60" step="5" [(ngModel)]="maxPrice" />
+    </label>
+    <label>Razpoložljivost
+      <select [(ngModel)]="availability">
+        <option value="">Vse</option>
+        <option value="available">Na voljo</option>
+        <option value="unavailable">Zasedeno</option>
+      </select>
+    </label>
+    <label>Razvrsti
+      <select [(ngModel)]="sort">
+        <option value="title-asc">Naziv A–Ž</option>
+        <option value="title-desc">Naziv Ž–A</option>
+        <option value="price-asc">Cena naraščajoče</option>
+        <option value="price-desc">Cena padajoče</option>
+      </select>
+    </label>
+    <button type="button" (click)="resetFilters()">Ponastavi filtre</button>
+  </div>
+
+  <p class="result-count">Najdenih rezultatov: <strong>{{ filteredActivities.length }}</strong></p>
+  @if (loading) { <p class="status-message" role="status">Nalaganje dejavnosti...</p> }
+  @if (error) { <p class="status-message is-error" role="alert">{{ error }}</p> }
+  @if (!loading && !error && filteredActivities.length === 0) {
+    <p class="status-message">Ni dejavnosti, ki bi ustrezale izbranim filtrom.</p>
+  }
+
+  <div class="activity-cards" aria-live="polite">
+    @for (activity of filteredActivities; track activity.id) {
+      <article class="activity-card">
+        <img [src]="activity.image" [alt]="activity.title" />
+        <h3>{{ activity.title }}</h3>
+        <p>{{ activity.description }}</p>
+        <p><strong>{{ activity.price === 0 ? 'Brezplačno' : activity.price + ' €' }}</strong></p>
+        <p class="activity-availability" [class.is-full]="!activity.available">
+          {{ activity.available ? 'Na voljo' : 'Zasedeno' }}
+        </p>
+        <a class="text-link" [routerLink]="['/dejavnosti', activity.id]">Podrobnosti <span aria-hidden="true">→</span></a>
+      </article>
+    }
+  </div>
+</section>

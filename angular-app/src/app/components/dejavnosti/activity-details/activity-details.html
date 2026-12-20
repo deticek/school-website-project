@@ -1,0 +1,39 @@
+<main class="page-main activity-detail-page">
+  @if (loading) {
+    <p class="status-message" role="status">Nalaganje podrobnosti...</p>
+  } @else if (error) {
+    <section class="not-found">
+      <p class="card-number">Napaka</p>
+      <h1>Dejavnost ni na voljo</h1>
+      <p>{{ error }}</p>
+      <a class="button-link" routerLink="/dejavnosti">Nazaj na seznam</a>
+    </section>
+  } @else if (activity) {
+    <a class="back-link" routerLink="/dejavnosti"><span aria-hidden="true">←</span> Nazaj na dejavnosti</a>
+
+    <article class="detail-layout">
+      <img [src]="activity.image" [alt]="activity.title" />
+      <div class="detail-copy">
+        <p class="card-number">{{ activity.category }}</p>
+        <h1>{{ activity.title }}</h1>
+        <p class="detail-description">{{ activity.description }}</p>
+
+        <div class="detail-badges">
+          <span class="detail-price">{{ activity.price === 0 ? 'Brezplačno' : activity.price + ' €' }}</span>
+          <span class="detail-status" [class.is-full]="!activity.available">
+            {{ activity.available ? 'Na voljo' : 'Zasedeno' }}
+          </span>
+        </div>
+
+        <dl class="detail-list">
+          <div><dt>Zbirna točka</dt><dd>{{ activity.meetingPoint }}</dd></div>
+          @if (activity.duration) { <div><dt>Trajanje</dt><dd>{{ activity.duration }}</dd></div> }
+          @if (activity.distanceKm) { <div><dt>Razdalja</dt><dd>{{ activity.distanceKm }} km</dd></div> }
+          @if (activity.serviceType) { <div><dt>Vrsta storitve</dt><dd>{{ activity.serviceType }}</dd></div> }
+          @if (activity.participants) { <div><dt>Število udeležencev</dt><dd>{{ activity.participants }}</dd></div> }
+          @if (activity.host) { <div><dt>Organizator</dt><dd>{{ activity.host }}</dd></div> }
+        </dl>
+      </div>
+    </article>
+  }
+</main>

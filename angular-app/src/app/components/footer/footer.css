@@ -1,0 +1,26 @@
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--space-3) max(var(--space-2), calc((100% - var(--content-width)) / 2));
+  background: #132030;
+  color: #f5fbfd;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: #8de4f7;
+}
+
+@media (min-width: 48rem) {
+  .site-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+}
