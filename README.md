@@ -7,6 +7,16 @@ Projekt vsebuje:
 
 ## Angular aplikacija in Node API
 
+Najhitrejši način:
+
+```text
+Dvoklikni datoteko angular-app/start.bat
+```
+
+Datoteka samodejno zažene Node API in Angular aplikacijo ter odpre brskalnik.
+
+Ročni način:
+
 ```powershell
 cd angular-app
 npm install

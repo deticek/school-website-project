@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Activity, ActivityService } from '../../../services/activity.service';
@@ -11,6 +11,7 @@ import { Activity, ActivityService } from '../../../services/activity.service';
 })
 export class Cards implements OnInit {
   private readonly activityService = inject(ActivityService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   protected activities: Activity[] = [];
   protected loading = true;
   protected error = '';
@@ -25,10 +26,12 @@ export class Cards implements OnInit {
       next: (activities) => {
         this.activities = activities;
         this.loading = false;
+        this.changeDetector.detectChanges();
       },
       error: () => {
         this.error = 'Dejavnosti trenutno ni mogoče naložiti. Preverite Node API.';
         this.loading = false;
+        this.changeDetector.detectChanges();
       },
     });
   }
