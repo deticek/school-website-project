@@ -1,0 +1,41 @@
+  <main class="page-main home-page" id="main">
+    <section class="home-hero" aria-labelledby="naslov">
+      <div class="hero-copy">
+        <p class="eyebrow">Laporje · Etnološko društvo Ložnica</p>
+        <h1 id="naslov">Skupaj na dveh kolesih.</h1>
+        <p class="live-greeting"><span id="greeting-text">{{greeting()}}</span><time id="live-clock" aria-label="Trenutni čas" aria-live="off">{{time()}}</time></p>
+        <p class="hero-lead">Moped klub Čmrlji povezuje ljubitelje Tomosovih mopedov. Naš namen sta druženje in vožnja — pridruži se nam!</p>
+        <div class="hero-actions">
+          <a class="button-link" href="dejavnost.html">Spoznaj našo dejavnost</a>
+          <a class="text-link" href="kontakt.html">Kako se pridružim?</a>
+        </div>
+      </div>
+      <figure>
+        <img src="../../../slike/cmrlji-naslovna.jpg" alt="Člani Moped kluba Čmrlji pozirajo ob turkiznem mopedu Tomos">
+        <figcaption>Čmrlji na druženju. <a href="https://www.facebook.com/profile.php?id=100057147652435">Vir fotografije</a>.</figcaption>
+      </figure>
+    </section>
+
+    <div class="home-cards">
+        <app-card id="o-skupini" number="01 / O KLUBU" title="Doma v Laporju">
+          <p>
+            Delujemo kot sekcija
+            <a href="https://www.facebook.com/profile.php?id=100057147652435">Etnološkega društva Ložnica</a>.
+            Povezuje nas ljubezen do Tomosovih mopedov in dobrega druženja.
+          </p>
+        </app-card>
+    
+        <app-card id="komu" number="02 / ZA VSE LJUBITELJE" title="Vedno dobrodošli">
+          <p>
+            Klub vabi ljubitelje Tomosovih mopedov. Veseli bomo novih obrazov, zgodb in skupnih kilometrov.
+          </p>
+        </app-card>
+    
+        <app-card id="kaj-najdes" number="03 / PRIDRUŽI SE" title="Naslednja vožnja?">
+          <p>Termine in podrobnosti preveri na našem profilu, nato pa se nam oglasi.</p>
+          <a class="text-link" href="https://www.facebook.com/profile.php?id=100057147652435">
+            Obišči Facebook profil <span aria-hidden="true">→</span>
+          </a>
+        </app-card>
+    </div>
+  </main>
